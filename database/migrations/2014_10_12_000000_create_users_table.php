@@ -13,20 +13,16 @@ class CreateUsersTable extends Migration
      */
     public function up()
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('nom');
-            $table->string('prenom')->nullable();
-            $table->boolean('isAdmin')->default(false);
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->date('dateNaissance')->nullable();
-            $table->string('telephone')->nullable();
-            $table->string('filiere')->nullable();
-            $table->rememberToken();
-            $table->timestamps();
-        });
+         Schema::create('users', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->string('email')->unique();
+        $table->timestamp('email_verified_at')->nullable();
+        $table->string('password');
+        $table->enum('role', ['admin', 'customer'])->default('customer');
+        $table->rememberToken();
+        $table->timestamps();
+    });
     }
 
     /**

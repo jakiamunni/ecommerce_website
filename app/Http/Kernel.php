@@ -65,5 +65,10 @@ class Kernel extends HttpKernel
         'isAdmin' => \App\Http\Middleware\IsAdmin::class,
         'isStudent' => \App\Http\Middleware\IsStudent::class,
         'backNotAllowed' => \App\Http\Middleware\BackNotAllowed::class,
+        'role' => \App\Http\Middleware\RoleMiddleware::class,
+
     ];
+
+
+    
 }
